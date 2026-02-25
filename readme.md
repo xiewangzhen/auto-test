@@ -6,8 +6,10 @@
 [![CI/CD](https://img.shields.io/badge/build-Jenkins-blue.svg)](https://www.jenkins.io/)
 
 本项目是一套基于 **Python + Pytest + Requests + Allure** 构建的生产级接口自动化测试解决方案，专为“伴学岛”项目定制。框架采用 **数据驱动测试 (DDT)** 核心架构，深度集成了 **自动化鉴权治理**、**多源数据状态对账** 以及 **企业级 CI/CD 流水线**，适用于中大型系统的回归测试与质量保障体系。
-测试用例链接：https://lxy-testcases.netlify.app
-测试报告链接：https://glowing-youtiao-653d66.netlify.app
+本项目是一套基于 **Python + Pytest + Requests + Allure** 构建的生产级接口自动化测试解决方案，专为“伴学岛”项目定制。框架采用 **数据驱动测试 (DDT)** 核心架构，深度集成了 **自动化鉴权治理**、**多源数据状态对账** 以及 **企业级 CI/CD 流水线**，适用于中大型系统的回归测试与质量保障体系。
+
+* 🔗 **测试用例**：[在线查看用例](https://lxy-testcases.netlify.app)
+* 📊 **测试报告**：[在线查看报告](https://glowing-youtiao-653d66.netlify.app)
 ## 🚀 核心特性
 
 * **深度数据驱动架构 (DDT)**：测试数据与核心执行流完全解耦，通过编写精简的 YAML 文件即可完成单接口或复杂业务链路（Scenario）的测试编排。
