@@ -1,0 +1,506 @@
+- baseInfo:
+    api_name: 创建自习室
+    url: /studyroom/create
+    method: POST
+    header:
+      Content-Type: application/json
+      Authorization: ${get_extract_data(token)}
+  testCase:
+    - case_name: 种类id存在创建成功
+      json:
+        categoryId: 11
+        name: cateexist1
+        totalNumber: 20
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: room_should_exist
+          args: {'name': cateexist1}
+
+    - case_name: 种类id不存在创建失败
+      json:
+        categoryId: 10
+        name: cidnotexist
+        totalNumber: 20
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '自习室种类不存在' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 种类id为空创建失败
+      json:
+        categoryId: null
+        name: cidisnull
+        totalNumber: 20
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '自习室种类不能为空' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 种类id为非数字创建失败
+      json:
+        categoryId: "11"
+        name: cidnonumber
+        totalNumber: 20
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+
+    - case_name: 名称为10位创建成功
+      json:
+        categoryId: 11
+        name: name10chars
+        totalNumber: 20
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: room_should_exist
+          args: { 'name': name10chars }
+
+    - case_name: 名称为1位创建成功
+      json:
+        categoryId: 11
+        name: a
+        totalNumber: 20
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: room_should_exist
+          args: { 'name': a }
+
+    - case_name: 名称为20位创建成功
+      json:
+        categoryId: 11
+        name: name20charsaaaaaaaaa
+        totalNumber: 20
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: room_should_exist
+          args: { 'name': name20charsaaaaaaaaa }
+
+    - case_name: 名称为空创建失败
+      json:
+        categoryId: 11
+        name: null
+        totalNumber: 20
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '自习室名称不能为空' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 名称长度21位超出范围创建失败
+      json:
+        categoryId: 11
+        name: name20charsaaaaaaaaaa
+        totalNumber: 20
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '自习室名称应在1到20位' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 名称已经存在创建失败
+      json:
+        categoryId: 11
+        name: 数学自习室
+        totalNumber: 20
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '已经存在' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 名称含特殊符号创建失败
+      json:
+        categoryId: 11
+        name: <= ||༺ཌༀൢ༒ൢༀད༻
+        totalNumber: 20
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '自习室名称只能包含中文、英文、数字、下划线及常见标点符号' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 图片为空创建成功
+      json:
+        categoryId: 11
+        name: imageisnull
+        totalNumber: 20
+        image: null
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: room_should_exist
+          args: { 'name': imageisnull }
+
+    - case_name: 图片大小为5MB创建成功
+      json:
+        categoryId: 11
+        name: imageis5MB
+        totalNumber: 20
+        image: "https://lxy-big-event.oss-cn-beijing.aliyuncs.com/be800d0f-4e64-4a28-84a5-bbe3038cbeec.jpg"
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: room_should_exist
+          args: { 'name': imageis5MB }
+
+    - case_name: 标语为空创建成功
+      json:
+        categoryId: 11
+        name: sloganisnull
+        totalNumber: 20
+        slogan: null
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: room_should_exist
+          args: { 'name': sloganisnull }
+
+    - case_name: 标语为1位创建成功
+      json:
+        categoryId: 11
+        name: sloganisone
+        totalNumber: 20
+        slogan: "a"
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: room_should_exist
+          args: { 'name': sloganisone }
+
+    - case_name: 标语为25位创建成功
+      json:
+        categoryId: 11
+        name: sloganis25
+        totalNumber: 20
+        slogan: "aaaaaaaaaaaaaaaaaaaaaaaaa"
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: room_should_exist
+          args: { 'name': sloganis25 }
+
+    - case_name: 标语为32位创建成功
+      json:
+        categoryId: 11
+        name: sloganis32
+        totalNumber: 21
+        slogan: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: room_should_exist
+          args: { 'name': sloganis32 }
+
+    - case_name: 标语为33位创建失败
+      json:
+        categoryId: 11
+        name: sloganis33
+        totalNumber: 22
+        slogan: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '标语必须小于等于32位' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 标语含特殊字符创建失败
+      json:
+        categoryId: 11
+        name: sloganhasspecial
+        totalNumber: 23
+        slogan: "aaa<=|| ༺ཌༀൢ༒ൢༀད༻"
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '标语只能包含中文、英文、数字、下划线及常见标点符号' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 容量为50创建成功
+      json:
+        categoryId: 11
+        name: 50capacity
+        totalNumber: 50
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: room_should_exist
+          args: { 'name': 50capacity }
+
+    - case_name: 容量为0创建失败
+      json:
+        categoryId: 11
+        name: 0capacity
+        totalNumber: 0
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '自习室容量至少为1' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 容量为51创建失败
+      json:
+        categoryId: 11
+        name: 51capacity
+        totalNumber: 51
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '自习室容量不能超过50' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 容量为-1创建失败
+      json:
+        categoryId: 11
+        name: n1capacity
+        totalNumber: -1
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '自习室容量至少为1' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 容量为字符串"50"创建失败
+      json:
+        categoryId: 11
+        name: c50capacity
+        totalNumber: "50"
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+
+    - case_name: 容量为空创建失败
+      json:
+        categoryId: 11
+        name: empcapacity
+        totalNumber: null
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '自习室容量不能为空' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 十个存在的标签id创建成功
+      json:
+        categoryId: 11
+        name: 10tag
+        totalNumber: 20
+        tagIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: room_should_exist
+          args: { 'name': 10tag }
+
+    - case_name: 标签id为空创建成功
+      json:
+        categoryId: 11
+        name: nulltag
+        totalNumber: 20
+        tagIds: null
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: room_should_exist
+          args: { 'name': nulltag }
+
+    - case_name: 标签id个数为11超出限制创建失败
+      json:
+        categoryId: 11
+        name: 11tag
+        totalNumber: 20
+        tagIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '最多只能选择10个标签' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 标签id不存在创建失败
+      json:
+        categoryId: 11
+        name: tidnotexist
+        totalNumber: 20
+        tagIds: [1, 2, 39]
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '标签不存在' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 标签id为非数字创建失败
+      json:
+        categoryId: 11
+        name: tidnonumber
+        totalNumber: 20
+        tagIds: ["1", "2"]
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+
+    - case_name: 所有必选参数正确创建成功
+      json:
+        categoryId: 11
+        name: allmustargs
+        totalNumber: 20
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: room_should_exist
+          args: { 'name': allmustargs }
+
+    - case_name: 多一个未知参数创建成功
+      json:
+        categoryId: 11
+        name: addarg
+        totalNumber: 20
+        abc: 123
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: room_should_exist
+          args: { 'name': addarg }
+
+    - case_name: 非必选参数全选且正确创建成功
+      json:
+        categoryId: 11
+        name: allargs
+        totalNumber: 20
+        image: "https://lxy-big-event.oss-cn-beijing.aliyuncs.com/193a0e6a-39d6-4877-a392-438c2f4f2b53.jpg"
+        slogan: "123"
+        tagIds: [1, 2]
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '创建自习室成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: room_should_exist
+          args: { 'name': allargs }
+
+    - case_name: 必选参数名称写错创建失败
+      json:
+        categoryId: 11
+        "12name": warmingname
+        totalNumber: 20
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '自习室名称不能为空' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 必选参数种类写错创建失败
+      json:
+        "12categoryId": 11
+        name: warmingcate
+        totalNumber: 20
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '自习室种类不能为空' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 必选参数容量写错创建失败
+      json:
+        categoryId: 11
+        name: warmingcapacity
+        "12totalNumber": 20
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '自习室容量不能为空' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 必选参数名称缺失创建失败
+      json:
+        categoryId: 11
+        totalNumber: 20
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '自习室名称不能为空' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 必选参数种类缺失创建失败
+      json:
+        name: catenotexist
+        totalNumber: 20
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '自习室种类不能为空' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 必选参数容量缺失创建失败
+      json:
+        categoryId: 11
+        name: capacitynotexist
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '自习室容量不能为空' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+
+    - case_name: 没有参数创建失败
+      json: {}
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '自习室种类不能为空' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5

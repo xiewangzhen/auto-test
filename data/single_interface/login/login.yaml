@@ -1,0 +1,145 @@
+- baseInfo:
+    api_name: 用户登录
+    url: /user/login
+    method: POST
+    header:
+      Content-Type: application/json
+
+  testCase:
+    - case_name: 登录成功
+      json:
+        userName: 17783548086
+        password: lxy950328
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '登录成功' }
+        - eq: {'code': 1}
+        - response_time: 0.5
+      extract:
+        token: $.data.token
+
+    - case_name: 账号为7位，登录失败
+      json:
+        userName: 1234567
+        password: lxy950328
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '账号必须是8-16位的数字'}
+        - eq: {'code': 0}
+        - response_time: 0.5
+
+    - case_name: 账号为17位，登录失败
+      json:
+        userName: 12345678901234567
+        password: lxy950328
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '账号必须是8-16位的数字'}
+        - eq: { 'code': 0}
+        - response_time: 0.52
+
+    - case_name: 账号为空，登录失败
+      json:
+        userName: null
+        password: lxy950328
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': '账号不能为空'}
+        - eq: { 'code': 0}
+        - response_time: 0.5
+
+    - case_name: 账号包含特殊字符，登录失败
+      json:
+        userName: a#%￥——123456
+        password: lxy950328
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '账号必须是8-16位的数字'}
+        - eq: { 'code': 0}
+        - response_time: 0.5
+
+    - case_name: 账号未注册，登录失败
+      json:
+        userName: 15272439608
+        password: lxy950328
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: {'msg': '没有该用户'}
+        - eq: { 'code': 0}
+        - response_time: 0.5
+
+    - case_name: 密码为7位，登录失败
+      json:
+        userName: 17783548086
+        password: 1234567
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '密码必须是8-16为的字母、数字、下划线'}
+        - eq: { 'code': 0}
+        - response_time: 0.5
+
+    - case_name: 密码为17位，登录失败
+      json:
+        userName: 17783548086
+        password: 12345678901234567
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '密码必须是8-16为的字母、数字、下划线'}
+        - eq: { 'code': 0}
+        - response_time: 0.5
+
+    - case_name: 密码含特殊字符，登录失败
+      json:
+        userName: 17783548086
+        password: 123456#% ￥——
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '密码必须是8-16为的字母、数字、下划线'}
+        - eq: { 'code': 0}
+        - response_time: 0.5
+
+    - case_name: 密码错误登录失败
+      json:
+        userName: 17783548086
+        password: 1234567123
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '密码不正确'}
+        - eq: { 'code': 0}
+        - response_time: 0.5
+
+    - case_name: 传入不存在的参数“aaa”：123，登录成功
+      json:
+        userName: 17783548086
+        password: lxy950328
+        aaa: 123
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '登录成功'}
+        - eq: { 'code': 1}
+        - response_time: 0.5
+      extract:
+        token: $.data.token
+
+    - case_name: 未传入账号参数，登录失败
+      json:
+        password: lxy950328
+      validation:
+        - contains: { 'status_code': 400 }
+        - eq: { 'code': 0 }
+        - response_time: 0.5
+
+    - case_name: 账号参数名称错误，登录失败
+      json:
+        ffaefuserName: 17783548086
+        password: lxy950328
+      validation:
+        - contains: { 'status_code': 400 }
+        - eq: { 'code': 0 }
+        - response_time: 0.5
+
+    - case_name: 不携带参数，登录失败
+      json: {}
+      validation:
+        - contains: { 'status_code': 400 }
+        - response_time: 0.5

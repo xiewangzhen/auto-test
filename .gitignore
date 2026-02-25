@@ -1,0 +1,13 @@
+# Virtual Environment
+.venv/
+
+# Logs directory (ignore everything inside, including the directory if empty)
+logs/
+!logs/.gitkeep          # 保持目录
+
+# Report directory (e.g., Allure reports)
+report/
+!report/.gitkeep        # 保持目录
+
+conf/config.ini
+

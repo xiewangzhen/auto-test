@@ -1,0 +1,251 @@
+- baseInfo:
+    api_name: 加入自习室接口
+    url: /relation/add
+    method: POST
+    header:
+      Content-Type: application/json
+      Authorization: ${get_extract_data(token)}
+  testCase:
+    - case_name: "用户id 25存在，加入自习室成功"
+      json:
+        userId: 25
+        studyroomId: 75
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': "加入自习室成功" }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: top_contains_user
+          args: { "user_id": 25, "studyroom_id": 75 }
+        - check: exist_relation
+          args: {"user_id": 25}
+    - case_name: "用户id “25”存在（字符串形式），加入自习室成功"
+      json:
+        userId: 25
+        studyroomId: 75
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': "加入自习室成功" }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: top_contains_user
+          args: {"user_id": 25, "studyroom_id": 75}
+        - check: exist_relation
+          args: { "user_id": 25 }
+    - case_name: "用户id不存在，加入自习室失败"
+      json:
+        userId: 3437345
+        studyroomId: 75
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': "用户不存在" }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+      data_validation:
+        - check: top_not_contains_user
+          args: {"user_id": 25, "studyroom_id": 75}
+        - check: not_exist_relation
+          args: { "user_id": 25 }
+    - case_name: "用户id为空，加入自习室失败"
+      json:
+        userId: null
+        studyroomId: 75
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': "用户id不能为空" }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+    - case_name: "超长id 9999999999，加入自习室失败"
+      json:
+        userId: 9999999999
+        studyroomId: 75
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': "用户id超出上限" }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+      data_validation:
+        - check: top_not_contains_user
+          args: { "user_id": 25, "studyroom_id": 75 }
+        - check: not_exist_relation
+          args: { "user_id": 25 }
+    - case_name: "自习室id 75存在，加入自习室成功"
+      json:
+        userId: 25
+        studyroomId: 75
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': "加入自习室成功" }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: top_contains_user
+          args: { "user_id": 25, "studyroom_id": 75 }
+        - check: exist_relation
+          args: { "user_id": 25 }
+    - case_name: "自习室id \"75\"存在（字符串形式），加入自习室成功"
+      json:
+        userId: 25
+        studyroomId: "75"
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': "加入自习室成功" }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: top_contains_user
+          args: { "user_id": 25, "studyroom_id": 75 }
+        - check: exist_relation
+          args: { "user_id": 25 }
+    - case_name: "自习室id不存在，加入自习室失败"
+      json:
+        userId: 25
+        studyroomId: 712325
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': "自习室不存在" }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+      data_validation:
+        - check: top_not_contains_user
+          args: { "user_id": 25, "studyroom_id": 75 }
+        - check: not_exist_relation
+          args: { "user_id": 25 }
+    - case_name: "自习室id为空，加入自习室失败"
+      json:
+        userId: 25
+        studyroomId: null
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': "自习室id不能为空" }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+      data_validation:
+        - check: not_exist_relation
+          args: { "user_id": 25 }
+    - case_name: "自习室超长id 9999999999，加入自习室失败"
+      json:
+        userId: 25
+        studyroomId: 9999999999
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': "自习室id超出上限" }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+      data_validation:
+        - check: top_not_contains_user
+          args: { "user_id": 25, "studyroom_id": 75 }
+        - check: not_exist_relation
+          args: { "user_id": 25 }
+    - case_name: "所有必选参数齐全且正确，加入自习室成功"
+      json:
+        userId: 25
+        studyroomId: 75
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': "加入自习室成功" }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: top_contains_user
+          args: { "user_id": 25, "studyroom_id": 75 }
+        - check: exist_relation
+          args: { "user_id": 25 }
+    - case_name: "多一个参数 \"abc\": 123，加入自习室成功"
+      json:
+        userId: 25
+        studyroomId: 75
+        abc: 123
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': "加入自习室成功" }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: top_contains_user
+          args: { "user_id": 25, "studyroom_id": 75 }
+        - check: exist_relation
+          args: { "user_id": 25 }
+    - case_name: "用户ID参数缺少，加入自习室失败"
+      json:
+        studyroomId: 75
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': "用户id不能为空" }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+    - case_name: "自习室ID参数缺少，加入自习室失败"
+      json:
+        userId: 25
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': "自习室id不能为空" }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+      data_validation:
+        - check: not_exist_relation
+          args: { "user_id": 25 }
+    - case_name: "用户ID参数名写错为 \"asfeasuserId\"，加入自习室失败"
+      json:
+        asfeasuserId: 25
+        studyroomId: 75
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': "用户id不能为空" }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+      data_validation:
+        - check: top_not_contains_user
+          args: { "user_id": 25, "studyroom_id": 75 }
+        - check: not_exist_relation
+          args: { "user_id": 25 }
+    - case_name: "自习室ID参数名写错为 \"feagasstudyroomId\"，加入自习室失败"
+      json:
+        userId: 25
+        feagasstudyroomIdmId: 75
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': "自习室id不能为空" }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+      data_validation:
+        - check: top_not_contains_user
+          args: { "user_id": 25, "studyroom_id": 75 }
+        - check: not_exist_relation
+          args: { "user_id": 25 }
+    - case_name: "不传递参数，加入自习室失败"
+      json: {}
+      validation:
+        - contains: { 'status_code': 400 }
+        - contains: { 'msg': "用户id不能为空" }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+    - case_name: "用户已加入该自习室，加入自习室失败"
+      json:
+        userId: 25
+        studyroomId: 75
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': "已经加入过自习室" }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+    - case_name: "用户已加入其他自习室，加入自习室失败"
+      json:
+        userId: 25
+        studyroomId: 75
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': "已经加入过自习室" }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+#    - case_name: "自习室已满，加入自习室失败"
+#      json:
+#        userId: 25
+#        studyroomId: 75
+#      validation:
+#        - contains: { 'status_code': 200 }
+#        - contains: { 'msg': "已经加入过自习室" }
+#        - eq: { 'code': 0 }
+#        - response_time: 1.5

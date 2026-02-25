@@ -1,0 +1,20 @@
+- baseInfo:
+    api_name: 用户登录
+    url: /user/login
+    method: POST
+    header:
+      Content-Type: application/json
+
+  testCase:
+    - case_name: 正常登录
+      json:
+        userName: 17783548086
+        password: lxy950328
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '登录成功' }
+        - eq: {'code': 1}
+      extract:
+        token: $.data.token
+
+

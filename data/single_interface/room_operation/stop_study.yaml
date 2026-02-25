@@ -1,0 +1,61 @@
+- baseInfo:
+    api_name: 暂停学习接口
+    url: /relation/stop
+    method: PATCH
+    header:
+      Content-Type: application/json
+      Authorization: ${get_extract_data(token)}
+  testCase:
+    - case_name: 用户已在学习中，暂停成功
+      json: {}
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '暂停成功' }
+        - eq: { 'code': 1 }
+        - response_time: 1.5
+      data_validation:
+        - check: top_contains_user
+          args: { "user_id": 25, "studyroom_id": 75 }
+        - check: exist_relation
+          args: { "user_id": 25 }
+        - check: is_stop_state
+          args: {"user_id": 25}
+    - case_name: 用户暂停中，重复暂停失败
+      json: {}
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '学习已经暂停或结束' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+      data_validation:
+        - check: top_contains_user
+          args: { "user_id": 25, "studyroom_id": 75 }
+        - check: exist_relation
+          args: { "user_id": 25 }
+        - check: is_stop_state
+          args: {"user_id": 25}
+    - case_name: 用户已结束学习，暂停失败
+      json: {}
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '用户当前没有加入自习室' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+      data_validation:
+        - check: top_not_contains_user
+          args: { "user_id": 25, "studyroom_id": 75 }
+        - check: not_exist_relation
+          args: { "user_id": 25 }
+
+    - case_name: 用户未加入任何自习室，暂停失败
+      json: {}
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '用户当前没有加入自习室' }
+        - eq: { 'code': 0 }
+        - response_time: 1.5
+      data_validation:
+        - check: top_not_contains_user
+          args: { "user_id": 25, "studyroom_id": 75 }
+        - check: not_exist_relation
+          args: { "user_id": 25 }
