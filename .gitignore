@@ -9,5 +9,4 @@ logs/
 report/
 !report/.gitkeep        # 保持目录
 
-conf/config.ini
 
